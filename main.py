@@ -41,7 +41,7 @@ def _get_basic_data(
     if "beta" in args.experiments and "beta" not in data:
         print("computing beta randomness regions")
         data["beta"] = utils.beta_randomness_region(d=data["d_model"])
-    if "randomness" in args.experiments and "randomness" not in data:
+    if "randomness" in args.experiments and "randomness" not in data and model_data["d_mlp"]!=1:
         print("computing layer-specific randomness regions")
         data["randomness"] = utils.randomness_regions(model_data)
     if "norms" in args.experiments and "norm_gate" not in data:

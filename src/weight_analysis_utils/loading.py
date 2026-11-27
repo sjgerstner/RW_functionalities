@@ -74,6 +74,7 @@ def load_model_data(
             assert out_dict[key].shape[2]==model.cfg.d_model, f"tensor {key} has a weird shape: {value.shape}"
 
     out_dict["d_model"] = model.cfg.d_model
+    out_dict["d_mlp"] = model.cfg.d_mlp
 
     del model
     gc.collect()
