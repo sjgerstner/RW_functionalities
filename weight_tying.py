@@ -5,7 +5,7 @@ from os.path import exists
 import torch
 from transformer_lens.model_bridge import TransformerBridge
 
-from lists import MODEL_LIST
+from src.weight_analysis_utils.lists import MODEL_LIST
 
 def check_weight_tying(model_name, **kwargs):
     """Load given model and check if it has weight tying (True) or not (False)"""

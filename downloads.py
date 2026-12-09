@@ -1,5 +1,5 @@
 from huggingface_hub import snapshot_download
-from lists import MODEL_LIST, VANILLA_MODELS
+from src.weight_analysis_utils.lists import MODEL_LIST, VANILLA_MODELS
 
 for model_name in MODEL_LIST+VANILLA_MODELS:
     print(f"downloading {model_name}...")

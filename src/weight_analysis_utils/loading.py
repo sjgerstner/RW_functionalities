@@ -47,8 +47,8 @@ def load_model_data(
     processing_kwargs = {}
     model_kwargs = kwargs.copy()
     model_kwargs["device"] = 'cpu'
-    if not model_name.startswith("t5"):
-        processing_kwargs["refactor_glu"]=refactor_glu
+    if refactor_glu and not model_name.startswith("t5"):
+        processing_kwargs["refactor_glu"]=True #needs a TransformerLens build that supports it
     # try:
     model = load_model(
         model_name,

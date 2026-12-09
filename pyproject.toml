@@ -12,8 +12,13 @@ dependencies = [
   "numpy",
   "pandas",
   "matplotlib",
-  "seaborn"
+  "seaborn",
+  "tqdm",
+  "transformer-lens>=3",
 ]
+
+[project.scripts]
+rw-functionalities = "weight_analysis_utils.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
