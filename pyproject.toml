@@ -14,7 +14,8 @@ dependencies = [
   "matplotlib",
   "seaborn",
   "tqdm",
-  "transformer-lens>=3",
+  "huggingface_hub",
+  "transformer-lens @ git+https://github.com/sjgerstner/TransformerLens@main"  # fork: adds refactor_glu,
 ]
 
 [project.scripts]

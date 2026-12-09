@@ -29,7 +29,7 @@ def _get_basic_data(
     model_data = loading.load_model_data(
         model_name,
         #cache_dir=cache_dir,
-        checkpoint_value=checkpoint_value,
+        revision=checkpoint_value,
         refactor_glu=args.refactor_glu,
         device=args.device,
     )

@@ -42,12 +42,15 @@ def load_model_legacy(
 def load_model_data(
     model_name,
     refactor_glu=True, device='cuda:0',
+    processing=True,
     **kwargs
 ):
-    processing_kwargs = {}
+    """kwargs go to TransformerBridge.boot_transformers (e.g. revision=...).
+    processing=False skips enable_compatibility_mode (raw HF weights)."""
+    processing_kwargs = {} if processing else None
     model_kwargs = kwargs.copy()
     model_kwargs["device"] = 'cpu'
-    if refactor_glu and not model_name.startswith("t5"):
+    if processing and refactor_glu and not model_name.startswith("t5"):
         processing_kwargs["refactor_glu"]=True #needs a TransformerLens build that supports it
     # try:
     model = load_model(
@@ -96,9 +99,23 @@ def load_data_if_exists(path):
         data={}
     return data
 
+def _step(revision_name):
+    """Training step in an OLMo revision name like 'step1000-tokens4B'; inf if none."""
+    try:
+        return int(revision_name.split('step')[1].split('-')[0])
+    except (IndexError, ValueError):
+        return float('inf')
+
+def get_revisions(model_name):
+    """All HF Hub revisions (tags and branches) of the model, sorted by training step.
+    (Copied from the old TransformerLens fork, branch adhakimi-main.)"""
+    from huggingface_hub import HfApi
+    refs = HfApi().list_repo_refs(model_name)
+    return sorted((ref.name for ref in refs.tags + refs.branches), key=_step)
+
 def legacy_checkpoint_list():
-    from transformer_lens.loading_from_pretrained import OLMO_CHECKPOINTS_1B, OLMO_CHECKPOINTS_7B
+    """OLMo checkpoint revision names, to be passed to load_model_data as revision=..."""
     return {
-        'allenai/OLMo-1B-hf': OLMO_CHECKPOINTS_1B,
-        'allenai/OLMo-7B-0424-hf': OLMO_CHECKPOINTS_7B,
+        model_name: get_revisions(model_name)
+        for model_name in ('allenai/OLMo-1B-hf', 'allenai/OLMo-7B-0424-hf')
     }

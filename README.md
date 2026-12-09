@@ -57,7 +57,7 @@ python main.py --models vanilla #for the non-GLU models
 (see the argparse part of the code for more options)
 
 Without cloning the repo, `pip install .` (or `pip install git+<repo-url>`) provides the same workflow as the command `rw-functionalities` (or `python -m weight_analysis_utils.main`), e.g. `rw-functionalities --models vanilla --work_dir results`.
-Note: `--refactor_glu` needs a TransformerLens build whose `TransformerBridge.enable_compatibility_mode` accepts `refactor_glu`; upstream `transformer-lens>=3` does not.
+This installs TransformerLens from the fork https://github.com/sjgerstner/TransformerLens, which adds `refactor_glu` (needed for `--refactor_glu`).
 
 ### Section 6 (Ablation experiments)
 

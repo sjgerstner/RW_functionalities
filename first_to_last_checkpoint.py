@@ -20,7 +20,7 @@ if "W_in_start_to_end" not in full_data:
     print("loading weights of initial model...")
     initial_data = load_model_data(
         MODEL_NAME,
-        checkpoint_value=model_to_checkpoints[MODEL_NAME][0],
+        revision=model_to_checkpoints[MODEL_NAME][0],
         device='cpu',
         processing=False,
     )
