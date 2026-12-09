@@ -39,7 +39,8 @@ VANILLA_COLORS = {
 
 def make_full_key_list(key_list:list[float])->list[str]:
     old_len = len(key_list)
-    step_size = min(abs(key_list[i+1]-key_list[i]) for i in range(old_len-1))
+    #a single key (all neurons in one bin) has no spacing: fall back to half_coarse_categories' default bins=10
+    step_size = min((abs(key_list[i+1]-key_list[i]) for i in range(old_len-1)), default=0.2)
     float_list = np.linspace(-1,1, num = round(2/step_size), endpoint=False).tolist()
     return floats_to_strings(float_list)
 

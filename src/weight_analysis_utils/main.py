@@ -36,13 +36,14 @@ def _get_basic_data(
     if "linout" not in data:
         print("computing cosines")
         data = cosines(model_data)
+    data.setdefault("d_mlp", model_data["d_mlp"])#lets analysis() tell when no randomness regions exist
     if "beta" in args.experiments and "beta" not in data:
         print("computing beta randomness regions")
         data["beta"] = utils.beta_randomness_region(d=data["d_model"])
     if "randomness" in args.experiments and "randomness" not in data and model_data["d_mlp"]!=1:
         print("computing layer-specific randomness regions")
         data["randomness"] = utils.randomness_regions(model_data)
-    if "norms" in args.experiments and "norm_gate" not in data:
+    if "norms" in args.experiments and "norm_in" not in data:
         print("computing norms of weight vectors")
         data = utils.norm_data(model_data=model_data, data_to_write=data)
     return data
@@ -76,8 +77,8 @@ def analysis(
     #cosines etc.
     if (
         ("linout" not in data)
-        or (("randomness" in args.experiments) and "randomness" not in data)
-        or (("norms" in args.experiments) and "norm_gate" not in data)
+        or (("randomness" in args.experiments) and "randomness" not in data and data.get("d_mlp")!=1)#no mismatched cosines with one neuron
+        or (("norms" in args.experiments) and "norm_in" not in data)
     ):
         data = _get_basic_data(
             args, data, model_name,

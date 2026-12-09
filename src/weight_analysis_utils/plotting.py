@@ -680,7 +680,7 @@ def make_all_weight_based_plots(experiments, data, model_name, path, **kwargs):
             )
             plt.close()
         #norms of weight vectors
-        if "plot_norms" in experiments:
+        if "plot_norms" in experiments and "norm_gate" in data:#gate norms only exist for gated models
             print('> plot norms')
             fig, _ax = plot_norms(data, arrangement=arrangement)
             fig.savefig(f"{path}/norms.pdf", bbox_inches="tight")
