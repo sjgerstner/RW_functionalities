@@ -662,7 +662,7 @@ def make_all_weight_based_plots(experiments, data, model_name, path, **kwargs):
             key:einops.rearrange(value, 'l n -> 1 (l n)') for key,value in data.items()
             if isinstance(value, torch.Tensor) and value.dim()==2
         }
-        ncols = 4
+        ncols = 4 if layers>=4 else layers
         arrangement = (int(np.ceil(layers/ncols)), ncols)
         #fine-grained / cosines
         if "plot_fine" in experiments:# and not os.path.exists(f"{path}/fine.pdf"):
