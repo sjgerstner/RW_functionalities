@@ -141,6 +141,7 @@ def wcos_scatter(data, layer_list, arrangement):
                         sharex=True,
                         sharey=True,
                         constrained_layout=True,
+                        squeeze=False,#a single-layer model gets a 1x1 array, not a bare Axes
                         )
     fig.set_figwidth(1.35*(arrangement[1]+1))
     fig.set_figheight(1.35*arrangement[0]+1)
