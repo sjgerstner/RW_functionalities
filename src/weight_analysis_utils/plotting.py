@@ -105,7 +105,7 @@ def my_survey(
     ax.invert_yaxis()
     ax.set_ylabel('Layer')
     ax.xaxis.set_visible(False)
-    ax.set_xlim(0, np.sum(data, axis=1).max())
+    ax.set_xlim(0, max(np.sum(data, axis=1).max(), 1))#avoid singular xlim when all counts are 0
     # ax.set_xlabel('Number of neurons') #doesn't work
 
     for i, (key, color) in enumerate(names_and_colors.items()):
