@@ -237,7 +237,7 @@ def _approx(x, threshold:float|None=.5, bins:int|None=None)->Tensor|float|int:
     """If both bins and thresholds are not None, bins wins."""
     assert isinstance(threshold, float) or threshold is None, f'argument threshold is of type {type(threshold)}'
     if bins is not None:
-        ans = torch.floor(x*bins/2)*2/bins
+        ans = torch.floor(x*bins/2).clamp(max=bins//2-1)*2/bins#cos=1 goes into the top bin
     elif threshold is not None:
         ans = torch.where(x>threshold, 1,0)
         ans = torch.where(x<-threshold, -1, ans)
@@ -310,7 +310,7 @@ def make_combo_name_dict(keys:list[float|str], make_string_keys=False)->dict[flo
     else:
         new_keys = keys
     combo_name_dict = {
-        new_keys[i] : f"{string_keys[i]} $\leq$ cos < {1 if i+1==len(keys) else string_keys[i+1]}"
+        new_keys[i] : f"{string_keys[i]} $\\leq$ cos < {1 if i+1==len(keys) else string_keys[i+1]}"
         for i in range(len(keys))
     }
     return combo_name_dict

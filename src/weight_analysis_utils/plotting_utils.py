@@ -72,12 +72,9 @@ def get_names(results:dict):
         names_and_colors, combo_to_name = VANILLA_COLORS, VANILLA_CATEGORIES
         new_results={VANILLA_CATEGORIES[key]:value for key,value in results.items()}
     elif isinstance(next(iter(results)), float):
-        new_results = {}
-        #print(results.keys())
-        key_list = list(results.keys())
-        for key in key_list:
-            new_results[f"{key:.2f}"] = results[key]#add string-formatted keys
-        key_list = make_full_key_list(key_list)
-        combo_to_name = make_combo_name_dict(key_list, make_string_keys=False)
-        names_and_colors = make_color_dict(key_list)
+        full_key_list = make_full_key_list(list(results.keys()))
+        combo_to_name = make_combo_name_dict(full_key_list, make_string_keys=False)
+        names_and_colors = make_color_dict(full_key_list)
+        #keyed by name, as my_survey looks them up (+0.0 turns -0.0 into 0.0)
+        new_results = {combo_to_name[f"{key+0.0:.2f}"]: value for key, value in results.items()}
     return names_and_colors, combo_to_name, new_results
